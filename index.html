@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arcana - Secure Character AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <h1>Arcana</h1>
+      <p class="subtitle">웹 기반 캐릭터 AI — 보안 중심 배포</p>
+    </header>
+
+    <main class="container">
+      <section class="panel" id="create-panel">
+        <h2>캐릭터 생성</h2>
+        <form id="char-form">
+          <label>이름
+            <input type="text" id="char-name" placeholder="예: 에리" required>
+          </label>
+          <label>성격 (간단)
+            <input type="text" id="char-traits" placeholder="예: 친절하고 활발함">
+          </label>
+          <label>상세 설정 (프롬포트)
+            <textarea id="char-prompt" placeholder="캐릭터의 자세한 성격/행동 지침을 입력하세요"></textarea>
+          </label>
+          <label>식별 프롬포트 ("헤헷")
+            <input type="password" id="id-prompt" placeholder="서버에 전송할 식별 프롬포트">
+            <small class="note">실서비스에서는 식별 키를 사용자 입력 대신 세션/토큰으로 대체하세요.</small>
+          </label>
+          <div class="row">
+            <button type="submit" id="create-btn">생성 및 저장</button>
+            <button type="button" id="load-demo">데모 불러오기</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" id="chat-panel">
+        <h2>대화</h2>
+        <div id="chat-area" class="chat-area" aria-live="polite"></div>
+
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" placeholder="메시지를 입력하세요..." autocomplete="off">
+          <button type="submit">전송</button>
+        </form>
+
+        <div id="image-area" class="image-area"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Arcana · 서버에서 모델 호출 & 시크릿 관리</small>
+    </footer>
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>
